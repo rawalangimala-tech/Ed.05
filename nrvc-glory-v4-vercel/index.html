@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NRVC Glory — Runner Result Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="app-shell">
+  <aside class="control-panel">
+    <div class="field">
+      <label>RUNNER NAME</label>
+      <input id="runnerName" type="text" value="Your Name" maxlength="28" />
+    </div>
+
+    <div class="field">
+      <label>RUNNING PROGRAM</label>
+      <select id="runningProgram">
+        <option>LONG RUN</option>
+        <option>SPEED SESSION</option>
+        <option>EASY RUN</option>
+        <option>RACE DAY</option>
+        <option>STRENGTH TRAINING</option>
+        <option>RUNNING DRILL</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>FINISH TIME</label>
+      <div class="time-row">
+        <input id="hh" type="number" min="0" max="99" value="01" aria-label="Hours" />
+        <input id="mm" type="number" min="0" max="59" value="58" aria-label="Minutes" />
+        <input id="ss" type="number" min="0" max="59" value="42" aria-label="Seconds" />
+      </div>
+      <div class="time-labels"><span>HH</span><span>MM</span><span>SS</span></div>
+      <p class="help">Use HH : MM : SS. Pace is calculated automatically from the selected running program's default distance.</p>
+    </div>
+
+    <div class="field">
+      <label>PACE</label>
+      <input id="pace" type="text" value="5:38 /km" />
+      <p class="help">Auto-calculated from finish time and the default program distance. You can still edit it manually.</p>
+    </div>
+
+    <div class="toggle-card">
+      <div>
+        <strong>Show Personal Best<br />medal</strong>
+        <small>Optional. Turn this off if this session is not a Personal Best.</small>
+      </div>
+      <label class="switch">
+        <input id="pbToggle" type="checkbox" checked />
+        <span></span>
+      </label>
+    </div>
+
+    <div class="field upload-field">
+      <label>UPLOAD PERSONAL BEST</label>
+      <input id="pbInput" type="file" accept="image/*" />
+      <p class="help">White/light background is automatically removed. PNG transparency is preserved.</p>
+      <div class="photo-actions">
+        <button id="removePB" type="button">▢ &nbsp; Remove</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>SECONDARY DATA</label>
+      <select id="secondaryType">
+        <option value="hr" selected>AVG HEART RATE</option>
+        <option value="elevasi">ELEVASI</option>
+        <option value="kalori">KALORI</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label id="secondaryLabel">AVG HEART RATE</label>
+      <div class="unit-input">
+        <input id="secondaryValue" type="number" value="150" />
+        <span id="secondaryUnit">bpm</span>
+      </div>
+      <p class="help">Choose Avg Heart Rate, Elevasi, or Kalori.</p>
+    </div>
+
+    <div class="field photo-field">
+      <label>UPLOAD RUNNER PHOTO</label>
+      <input id="photoInput" type="file" accept="image/*" />
+      <p class="help">Drag to reposition • Pinch or scroll to zoom.</p>
+      <div class="photo-actions">
+        <button id="recenter" type="button">↻ &nbsp; Re-center</button>
+        <button id="removePhoto" type="button">▢ &nbsp; Remove</button>
+      </div>
+    </div>
+  </aside>
+
+  <section class="workspace">
+    <div class="preview-frame">
+      <div class="poster" id="poster">
+        <div class="poster-top">
+          <div class="program-badge"><b id="programOut">LONG RUN</b><span>PROGRAM</span></div>
+          <div class="brand has-image" id="brand" aria-label="NRVC Glory">
+            <span id="brandFallback">NRVC <i>GLORY</i></span>
+            <img id="brandImage" src="assets/nrvc-logo.png" alt="NRVC" />
+          </div>
+        </div>
+
+        <div class="pb-mark" id="pbMark">
+          <div class="default-medal">
+            <div class="medal-ring">PERSONAL<br /><b>BEST</b></div>
+          </div>
+          <img id="pbImage" src="assets/personal-best.png" alt="Personal Best" style="display:block" />
+        </div>
+
+        <div class="photo-stage" id="photoStage">
+          <img id="runnerPhoto" alt="" />
+        </div>
+
+        <div class="runner-info">
+          <div class="name-wrap"><span></span><h1 id="nameOut">YOUR<br />NAME</h1></div>
+          <div class="finish-label">FINISH TIME</div>
+          <div class="finish-time" id="timeOut">01:58:42</div>
+          <div class="metrics">
+            <div><small>PACE</small><strong id="paceOut">5:38 /KM</strong></div>
+            <div><small id="secondaryOutLabel">AVG HEART RATE</small><strong id="secondaryOut">150 BPM</strong></div>
+          </div>
+        </div>
+
+        <div class="speed-lines" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="partners">
+          <div class="footer-brand">
+            <img src="assets/nrvc-logo.png" alt="NRVC" />
+            <div class="easy-day">Keep Easy On Easy Day</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
